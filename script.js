@@ -205,6 +205,14 @@
     });
   });
 
+  /* Las capturas se preparan de una en una, antes de llegar a ellas */
+  addEventListener("load", async () => {
+    for (const img of $$('img[loading="lazy"]')) {
+      img.loading = "eager";
+      await img.decode().catch(() => {});
+    }
+  });
+
   /* Versión y tamaño reales de lo último publicado */
   fetch("/api/version")
     .then((r) => (r.ok ? r.json() : {}))
