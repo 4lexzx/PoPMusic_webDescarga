@@ -3,351 +3,243 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="PoPMusic para Android: streaming sin anuncios, letras sincronizadas, descargas offline y salas para escuchar con amigos. Descarga la APK gratis.">
-  <meta property="og:title" content="PoPMusic — Tu música. Tu espacio. Tu ritmo.">
-  <meta property="og:description" content="App de música para Android: sin anuncios, letras sincronizadas, descargas offline y salas en vivo.">
-  <meta property="og:image" content="assets/popmusic-logo-original.png">
-  <link rel="icon" href="assets/favicon-pop.png?v=3" type="image/png">
-  <title>PoP Music</title>
+  <title>PoP Music para Android y Windows</title>
+  <meta name="description" content="Música sin anuncios en tu celular y tu PC: letras palabra por palabra, descargas y una sola biblioteca. Descarga gratis para Android y Windows.">
+  <meta name="theme-color" content="#0a1a44">
+  <link rel="canonical" href="https://popmusic-webdescarga.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://popmusic-webdescarga.vercel.app/">
+  <meta property="og:title" content="PoP Music para Android y Windows">
+  <meta property="og:description" content="Música sin anuncios en tu celular y tu PC, con letras palabra por palabra.">
+  <meta property="og:image" content="https://popmusic-webdescarga.vercel.app/assets/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20">
+  <script>document.documentElement.className = "js " + (/Windows|Macintosh|X11; Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? "en-pc" : "en-movil");</script>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
 
-  <header class="topbar">
-    <a class="wordmark" href="#home" aria-label="PoPMusic inicio">
-      <img class="brand-logo" src="assets/popmusic-logo-original.png" alt="PoPMusic">
-    </a>
-    <a class="top-pc-button pc-download" data-platform="windows" href="/api/download?platform=windows" download="PoPMusic-PC-Setup.exe" aria-label="Descargar PoPMusic para PC" title="Descargar para PC"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 19h20"/></svg></a>
-    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
-    <nav class="navigation" id="navigation">
-      <a href="#about">La app</a>
-      <a href="#screens">Capturas</a>
-      <a href="#features">Características</a>
-      <a href="#pc">Para PC</a>
-      <a class="pc-nav-download pc-download" data-platform="windows" href="/api/download?platform=windows" download="PoPMusic-PC-Setup.exe" title="Descargar para PC"><svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 19h20"/></svg> PC</a>
-      <a href="#download">Descarga</a>
-      <a class="gh-link" href="https://github.com/4lexzx/PoPMusic" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub <span>↗</span></a>
-      <a class="nav-cta" href="/api/download" download="PoPMusic.apk">Descargar APK <span>↓</span></a>
-    </nav>
+  <header class="barra">
+    <div class="caja">
+      <a class="logo" href="#inicio" aria-label="PoP Music, inicio"><img src="assets/logo.webp" alt="" width="480" height="164"></a>
+      <nav id="menu" aria-label="Principal">
+        <a href="#letras">Letras</a>
+        <a href="#celular">Celular</a>
+        <a href="#pc">PC</a>
+        <a href="#funciones">Funciones</a>
+        <a href="https://github.com/4lexzx/PoPMusic" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn chico" href="#descargar">Descargar</a>
+      <button class="abre-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#cerrar"/></svg></button>
+    </div>
   </header>
 
-  <main id="home">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow reveal"><span class="live-dot"></span> TU EXPERIENCIA MUSICAL · ANDROID</div>
-        <h1 class="reveal" data-delay="60">Tu música.<br>Tu espacio.<br><span>Tu ritmo.</span></h1>
-        <p class="hero-description reveal" data-delay="120">PoPMusic es una app de música para Android con streaming sin anuncios, letras sincronizadas, descargas offline y salas para escuchar con amigos en tiempo real. Todo en un solo lugar.</p>
-        <div class="hero-actions reveal" data-delay="180">
-          <a class="primary-button" href="/api/download" download="PoPMusic.apk">Descargar PoPMusic <span>↓</span></a>
-          <a class="secondary-link gh-link" href="https://github.com/4lexzx/PoPMusic" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" width="15" height="15"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> Ver en GitHub <span>↗</span></a>
+  <main id="contenido">
+    <section class="portada" id="inicio">
+      <div class="caja">
+        <div class="texto">
+          <h1><span>Tu música.</span> <span>Tu espacio.</span> <span>Tu ritmo.</span></h1>
+          <p class="entrada">Canciones completas y sin anuncios, con la letra al compás. En tu celular y en tu PC, con una misma biblioteca.</p>
+          <div class="botones">
+            <a class="btn " data-os="android" href="/api/download"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#android"/></svg><span>Descargar para Android</span></a>
+            <a class="btn " data-os="windows" href="/api/download?platform=windows"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg><span>Descargar para Windows</span></a>
+          </div>
+          <p class="nota">Gratis. Para Android 8 o superior y Windows 10 u 11.</p>
         </div>
-        <p class="platform-note reveal" data-delay="240"><span class="android-mark">◆</span> Android 8 o superior <b>·</b> APK firmado <b>·</b> última versión</p>
-      </div>
-
-      <div class="hero-art" aria-label="Vistas previas de PoPMusic en celular">
-        <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="ambient ambient-c"></div>
-        <div class="album-cloud cloud-back" aria-hidden="true">
-          <div class="album art-indigo"><span>AFTER<br>HOURS</span></div>
-          <div class="album art-orange"><span>VIBRATIONS</span></div>
-          <div class="album art-blue"><span>BLUE<br>HORIZON</span></div>
-          <div class="album art-pink"><span>FEEL<br>AGAIN</span></div>
-        </div>
-
-        <div class="phone phone-shot phone-left parallax" data-depth="18">
-          <div class="phone-inner"><img src="assets/screenshots/02-buscar.png?v=2" alt="Pantalla Buscar de PoPMusic con tendencias mundiales" loading="eager" width="540" height="1170"></div>
-        </div>
-
-        <div class="phone phone-shot phone-center parallax" data-depth="34">
-          <div class="phone-inner"><img src="assets/screenshots/01-inicio.png?v=2" alt="Pantalla de Inicio de PoPMusic" loading="eager" width="540" height="1170"></div>
-        </div>
-
-        <div class="phone phone-shot phone-right parallax" data-depth="18">
-          <div class="phone-inner"><img src="assets/screenshots/04-reproductor.png?v=2" alt="Reproductor de PoPMusic con letra sincronizada" loading="eager" width="540" height="1170"></div>
-        </div>
-
-        <div class="visual-caption"><span class="equalizer"><i></i><i></i><i></i><i></i></span> UNA NUEVA FORMA DE VIVIR TU MÚSICA</div>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="intro-band" id="about">
-      <div class="intro-label section-topline">01 / CONOCE POPMUSIC</div>
-      <div class="intro-content reveal">
-        <div class="about-heading">
-          <img class="about-logo" src="assets/popmusic-logo-original.png" alt="Logo oficial de PoPMusic" width="2048" height="2048">
-          <h2>Todo empieza<br>con la música.</h2>
-        </div>
-        <div class="intro-text">
-          <p>PoPMusic es nuestro proyecto de música para Android: una app hecha con Kotlin y Jetpack Compose, pensada para gente que solo quiere abrir y escuchar. Sin anuncios, sin rastreo y sin cuentas obligatorias: tu biblioteca vive en tu teléfono.</p>
-          <ul class="intro-points">
-            <li><b>Sin anuncios</b> nunca, en ninguna pantalla.</li>
-            <li><b>Sin rastreo</b>: no vendemos ni compartimos tus datos.</li>
-            <li><b>Gratis y libre</b>: código abierto en GitHub.</li>
-          </ul>
+        <div class="equipos">
+          <img class="ventana" src="assets/screenshots/pc-01-inicio.webp" alt="PoP Music en Windows, pantalla de inicio" width="1280" height="800" fetchpriority="high">
+          <div class="phone"><img src="assets/screenshots/04-reproductor.webp" alt="Reproductor de PoP Music en Android" width="540" height="1170"></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ CAPTURAS ============ -->
-    <section class="showcase-section" id="screens">
-      <div class="section-topline reveal"><span>02 / EN TU CELULAR</span><span>CAPTURAS REALES · SAMSUNG GALAXY A34</span></div>
-      <div class="features-heading showcase-heading reveal">
-        <h2>Así se ve<br><span>PoPMusic.</span></h2>
-        <p>Trece pantallas reales de la app, tal como se ven en un celular.</p>
-      </div>
-
-      <div class="gallery reveal" data-delay="120">
-        <button class="gallery-arrow gallery-prev" aria-label="Anterior">←</button>
-        <div class="gallery-viewport">
-          <div class="gallery-track">
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/01-inicio.png?v=2" alt="Inicio de PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>01 · Inicio</b><span>Hero animado, acceso rápido, estados de ánimo y tendencias del día.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/02-buscar.png?v=2" alt="Buscar en PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>02 · Buscar</b><span>Buscador global, top de tendencias y artistas en tendencia.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/03-biblioteca.png?v=2" alt="Biblioteca de PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>03 · Biblioteca</b><span>Favoritos, descargas, playlists e importar por enlace.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/04-reproductor.png?v=2" alt="Reproductor de PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>04 · Reproductor</b><span>Fondo con los colores de la portada, descarga y favorito al alcance.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/05-letras.png?v=2" alt="Letras sincronizadas de PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>05 · Letras</b><span>Letras palabra por palabra, con traducción y a tiempo.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/06-salas.png?v=2" alt="Salas de PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>06 · Salas</b><span>Escucha en vivo con amigos: todos controlan la cola compartida.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/07-ajustes.png?v=2" alt="Ajustes de PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>07 · Ajustes</b><span>Cristal, fondos, crossfade, ecualizador y descargas en un solo lugar.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/08-descargas.png?v=2" alt="Descargas de PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>08 · Descargas</b><span>Tu música guardada, lista para escuchar sin internet.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/09-importar.png?v=2" alt="Importar playlists en PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>09 · Importar playlists</b><span>Crea una lista o tráela de YouTube o Spotify con el enlace.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/10-sincronizacion.png?v=2" alt="Cuentas de música y sincronización" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>10 · Cuentas de música</b><span>Vincula tu cuenta, importa playlists y sube tus listas automáticamente.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/11-cuenta.png?v=2" alt="Perfil de PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>11 · Tu cuenta</b><span>Perfil, artistas del momento y tus canciones más escuchadas.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/12-gustos.png?v=2" alt="Gustos musicales de PoPMusic" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>12 · Tus gustos</b><span>Elige géneros y artistas para personalizar tu inicio y recomendaciones.</span></figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="shot-phone"><img src="assets/screenshots/13-sync-playlist.png?v=2" alt="Sincronización de playlists" loading="lazy" width="540" height="1170"></div>
-              <figcaption><b>13 · Sync de playlists</b><span>Decide si cada lista se sincroniza o se queda solo en tu celular.</span></figcaption>
-            </figure>
+    <section class="letras" id="letras" data-tono="0">
+      <i class="tono"></i><i class="tono"></i><i class="tono"></i>
+      <div class="caja">
+        <div class="texto">
+          <h2>La letra va con la voz</h2>
+          <p>PoP Music escucha la canción y ajusta los tiempos para que cada palabra se encienda cuando se canta. El fondo cambia con los colores de cada portada.</p>
+          <div class="mando">
+            <button class="tocar" type="button" aria-label="Pausar la demostración"><svg class="galleta" aria-hidden="true"><use href="assets/icons.svg#galleta"/></svg><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#pausa"/></svg><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></button>
+            <div class="avance" aria-hidden="true"><div class="hecho"><svg preserveAspectRatio="none"><defs><pattern id="ola" width="28" height="12" patternUnits="userSpaceOnUse"><path d="M-7 6Q0 0 7 6T21 6T35 6" fill="none" stroke="currentColor" stroke-width="3.5"/></pattern></defs><rect width="200%" height="12" fill="url(#ola)"/></svg></div></div>
           </div>
         </div>
-        <button class="gallery-arrow gallery-next" aria-label="Siguiente">→</button>
-      </div>
-
-      <div class="gallery-dots" role="tablist" aria-label="Capturas"></div>
-    </section>
-
-    <!-- ============ CARACTERÍSTICAS ============ -->
-    <section class="features-section" id="features">
-      <div class="section-topline reveal"><span>03 / HECHA PARA TI</span><span>POP MUSIC EXPERIENCE</span></div>
-      <div class="features-heading reveal">
-        <h2>Menos complicaciones.<br><span>Más música.</span></h2>
-        <p>Todo lo que hace especial a PoPMusic, disponible desde la primera vez que la abres.</p>
-      </div>
-      <div class="feature-master reveal">
-        <button class="feature-master-head" type="button" aria-expanded="false">
-          <span class="feature-master-icon">✦</span>
-          <span class="feature-master-copy"><b>Todo lo que hace PoPMusic</b><small>10 funciones · toca para explorar</small></span>
-          <span class="feature-master-toggle" aria-hidden="true"></span>
-        </button>
-        <div class="feature-master-body">
-          <div class="feature-list">
-        <article class="feature-item open reveal">
-          <button class="feature-head" type="button" aria-expanded="true"><span class="feature-number">01</span><span class="feature-icon">♫</span><span class="feature-title">Streaming sin anuncios</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Reproducción directa con Media3 y el extractor de NewPipe: sin interrupciones y con cola completa, aleatorio y crossfade.</p></div></div>
-        </article>
-        <article class="feature-item reveal">
-          <button class="feature-head" type="button" aria-expanded="false"><span class="feature-number">02</span><span class="feature-icon">文</span><span class="feature-title">Letras sincronizadas</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Letras en tiempo real con la línea activa resaltada, cuatro estilos de letra y la ficha del artista al alcance.</p></div></div>
-        </article>
-        <article class="feature-item reveal">
-          <button class="feature-head" type="button" aria-expanded="false"><span class="feature-number">03</span><span class="feature-icon">↓</span><span class="feature-title">Descargas offline</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Descarga tus canciones y escúchalas sin datos: funciona en modo avión y se administra desde Ajustes.</p></div></div>
-        </article>
-        <article class="feature-item reveal">
-          <button class="feature-head" type="button" aria-expanded="false"><span class="feature-number">04</span><span class="feature-icon">◎</span><span class="feature-title">Salas “Todos controlan”</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Crea una sala, comparte el código y cualquiera puede pausar, saltar o añadir canciones a la cola compartida.</p></div></div>
-        </article>
-        <article class="feature-item reveal">
-          <button class="feature-head" type="button" aria-expanded="false"><span class="feature-number">05</span><span class="feature-icon">↗</span><span class="feature-title">Tendencias del mundo</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Top 50 mundial y de tu país al día, más reconocimiento de música y chips de ánimo para descubrir.</p></div></div>
-        </article>
-        <article class="feature-item reveal">
-          <button class="feature-head" type="button" aria-expanded="false"><span class="feature-number">06</span><span class="feature-icon">✦</span><span class="feature-title">A tu manera</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Fondos dinámicos con los colores de la portada, cristal líquido, crossfade, ecualizador y temporizador de sueño.</p></div></div>
-        </article>
-        <article class="feature-item reveal">
-          <button class="feature-head" type="button" aria-expanded="false"><span class="feature-number">07</span><span class="feature-icon">＋</span><span class="feature-title">Importa tus playlists</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Pega un enlace de YouTube o Spotify y trae tus listas completas a tu biblioteca en segundos.</p></div></div>
-        </article>
-        <article class="feature-item reveal">
-          <button class="feature-head" type="button" aria-expanded="false"><span class="feature-number">08</span><span class="feature-icon">⇄</span><span class="feature-title">Sincroniza tus cuentas</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Vincula YouTube o Spotify: importa playlists, sube tus listas y elige qué se sincroniza en cada una.</p></div></div>
-        </article>
-        <article class="feature-item reveal">
-          <button class="feature-head" type="button" aria-expanded="false"><span class="feature-number">09</span><span class="feature-icon">♡</span><span class="feature-title">Gustos y recomendaciones</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Elige tus géneros y artistas favoritos para que el inicio y las sugerencias se adapten a ti.</p></div></div>
-        </article>
-        <article class="feature-item reveal">
-          <button class="feature-head" type="button" aria-expanded="false"><span class="feature-number">10</span><span class="feature-icon">☺</span><span class="feature-title">Tu perfil y estadísticas</span><span class="feature-toggle" aria-hidden="true"></span></button>
-          <div class="feature-body"><div class="feature-body-inner"><p>Inicia sesión con Google y consulta tus playlists, favoritos, descargas y actividad desde tu cuenta.</p></div></div>
-        </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CIFRAS ============ -->
-    <section class="stats-band">
-      <div class="stat reveal"><b class="stat-number" data-count="0">0</b><span>anuncios, siempre</span></div>
-      <div class="stat reveal" data-delay="120"><b class="stat-number" data-count="8" data-prefix="Android ">0</b><span>o superior</span></div>
-      <div class="stat reveal" data-delay="180"><b class="stat-number" data-count="2">0</b><span>plataformas</span></div>
-      <div class="stat reveal" data-delay="240"><b class="stat-number" data-count="100" data-suffix="%">0</b><span>gratis y sin rastreo</span></div>
-    </section>
-
-    <!-- ============ VERSIÓN PC ============ -->
-    <section class="pc-section" id="pc">
-      <div class="pc-glow" aria-hidden="true"></div>
-      <div class="section-topline reveal"><span>04 / POPMUSIC EN TU PC</span><span>WINDOWS 10 · 11</span></div>
-
-      <div class="pc-head">
-        <div class="pc-head-copy reveal">
-          <div class="eyebrow"><span class="live-dot"></span> LA MISMA MÚSICA, MÁS ESPACIO</div>
-          <h2>Tu música también<br><span>en pantalla grande.</span></h2>
-          <p>PoPMusic para Windows: reproductor flotante, búsqueda por géneros, tu biblioteca completa y recomendaciones infinitas. Todo lo que ya te gusta del celular, en tu escritorio.</p>
-          <div class="pc-actions">
-            <a class="primary-button download-button pc-download" data-platform="windows" href="/api/download?platform=windows" download="PoPMusic-PC-Setup.exe">Descargar para Windows <span>↓</span></a>
-            <p class="pc-note">Instalador .exe <b>·</b> se actualiza con cada release</p>
-          </div>
-        </div>
-
-        <div class="pc-window pc-window-hero reveal" data-delay="120">
-          <div class="pc-window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">PoP Music</span><span class="window-tools">— &nbsp; □ &nbsp; ×</span></div>
-          <img src="assets/screenshots/pc-01-inicio.png?v=2" alt="Inicio de PoPMusic en PC" loading="lazy" width="1280" height="800">
-        </div>
-      </div>
-
-      <div class="pc-cards reveal" data-delay="160">
-        <figure class="pc-card">
-          <div class="pc-window pc-window-small">
-            <div class="pc-window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">PoP Music</span><span class="window-tools">— &nbsp; □ &nbsp; ×</span></div>
-            <img src="assets/screenshots/pc-02-buscar.png?v=2" alt="Búsqueda de PoPMusic en PC" loading="lazy" width="1280" height="800">
-          </div>
-          <figcaption><b>Busca y descubre</b><span>Explora géneros, canciones, artistas y álbumes desde la barra de búsqueda.</span></figcaption>
-        </figure>
-        <figure class="pc-card">
-          <div class="pc-window pc-window-small">
-            <div class="pc-window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">PoP Music</span><span class="window-tools">— &nbsp; □ &nbsp; ×</span></div>
-            <img src="assets/screenshots/pc-03-biblioteca.png?v=2" alt="Biblioteca de PoPMusic en PC" loading="lazy" width="1280" height="800">
-          </div>
-          <figcaption><b>Tu biblioteca en grande</b><span>Listas, álbumes y lo que más escuchas, siempre a mano en tu escritorio.</span></figcaption>
-        </figure>
-      </div>
-
-      <div class="pc-lyrics reveal" data-delay="120">
-        <div class="pc-lyrics-copy">
-          <div class="eyebrow"><span class="live-dot"></span> LETRAS EN TIEMPO REAL</div>
-          <h3>Canta cada palabra.</h3>
-          <p>Letra sincronizada palabra por palabra con resaltado karaoke, justo al lado de tu música y de la carátula.</p>
-          <ul class="pc-lyrics-points">
-            <li>Modo karaoke con la línea activa resaltada</li>
-            <li>Reproductor flotante con carátula y controles</li>
-            <li>Fondo que toma los colores de cada canción</li>
-          </ul>
-        </div>
-        <div class="pc-window pc-window-lyrics">
-          <div class="pc-window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title">PoP Music · Letras</span><span class="window-tools">— &nbsp; □ &nbsp; ×</span></div>
-          <img src="assets/screenshots/pc-04-lyrics.png?v=2" alt="Letras sincronizadas en PoPMusic para PC" loading="lazy" width="1280" height="800">
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ DESCARGA ============ -->
-    <section class="download-section" id="download">
-      <div class="download-backdrop"></div>
-      <div class="download-content reveal">
-        <div class="eyebrow">05 / EMPIEZA A ESCUCHAR</div>
-        <h2>La música te<br>está esperando.</h2>
-        <p>Descarga PoPMusic para Android o para Windows. Ambas versiones se actualizan solas con cada release publicado.</p>
-
-        <div class="download-actions">
-          <a class="primary-button download-button" href="/api/download" download="PoPMusic.apk">
-            Descargar APK <span>↓</span>
-          </a>
-          <a class="github-button pc-download" data-platform="windows" href="/api/download?platform=windows" download="PoPMusic-PC-Setup.exe">
-            Descargar para PC <span>↓</span>
-          </a>
-          <a class="github-button" href="https://github.com/4lexzx/PoPMusic" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-            Ver código en GitHub <span>↗</span>
-          </a>
-        </div>
-
-        <div class="download-meta"><span>ANDROID 8+</span><i></i><span>ÚLTIMA VERSIÓN</span><i></i><span>APK FIRMADO</span><i></i><span>AUTOMÁTICO</span></div>
-        <p class="checksum">Siempre descargas el APK de la última publicación en GitHub Releases. El archivo está firmado con el certificado del proyecto (CN=PoP Music).</p>
-
-        <ol class="install-steps">
-          <li><b>1</b> Toca “Descargar APK” y espera a que termine el archivo.</li>
-          <li><b>2</b> Ábrelo en tu celular y acepta instalar de orígenes desconocidos.</li>
-          <li><b>3</b> Abre PoPMusic: tu biblioteca y tu sesión se guardan en el dispositivo.</li>
+        <ol class="lineas">
+            <li><button type="button"><span>Cada</span> <span>palabra</span> <span>se</span> <span>enciende</span></button></li>
+            <li><button type="button"><span>justo</span> <span>cuando</span> <span>la</span> <span>escuchas</span></button></li>
+            <li><button type="button"><span>La</span> <span>canción</span> <span>marca</span> <span>el</span> <span>paso</span></button></li>
+            <li><button type="button"><span>y</span> <span>la</span> <span>letra</span> <span>nunca</span> <span>se</span> <span>adelanta</span></button></li>
+            <li><button type="button"><span>Toca</span> <span>una</span> <span>línea</span></button></li>
+            <li><button type="button"><span>y</span> <span>vuelve</span> <span>a</span> <span>ese</span> <span>momento</span></button></li>
         </ol>
-
-        <p class="download-alt">¿Prefieres GitHub? La misma APK está en <a href="https://github.com/4lexzx/PoPMusic/releases/latest" target="_blank" rel="noopener">Releases ↗</a></p>
       </div>
-      <div class="download-orbit orbit-one"></div><div class="download-orbit orbit-two"></div>
+    </section>
+
+    <section id="celular">
+      <div class="caja">
+        <div class="cabeza">
+          <div><h2>En tu celular</h2><p>Capturas reales de la app en Android.</p></div>
+          <div class="flechas"><button type="button" data-mueve="-1" aria-label="Capturas anteriores"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#izq"/></svg></button><button type="button" data-mueve="1" aria-label="Capturas siguientes"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#der"/></svg></button></div>
+        </div>
+      </div>
+      <ul class="galeria" tabindex="0" aria-label="Capturas de la app en Android">
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/01-inicio.webp" alt="Pantalla Inicio de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Inicio</b><span>Recomendaciones que siguen lo que escuchas.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/04-reproductor.webp" alt="Pantalla Reproductor de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Reproductor</b><span>El fondo toma los colores de la portada.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/05-letras.webp" alt="Pantalla Letras de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Letras</b><span>Palabra por palabra y con traducción.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/03-biblioteca.webp" alt="Pantalla Biblioteca de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Biblioteca</b><span>Favoritos, descargas, artistas y playlists.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/02-buscar.webp" alt="Pantalla Buscar de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Buscar</b><span>Tendencias del día y artistas del momento.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/06-salas.webp" alt="Pantalla Salas de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Salas</b><span>Escuchen lo mismo, a la vez.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/08-descargas.webp" alt="Pantalla Descargas de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Descargas</b><span>Tu música guardada para oírla sin internet.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/11-cuenta.webp" alt="Pantalla Cuenta de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Cuenta</b><span>Tus artistas y canciones más escuchadas.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/12-gustos.webp" alt="Pantalla Gustos de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Gustos</b><span>Elige géneros y artistas para afinar el inicio.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/09-importar.webp" alt="Pantalla Añadir de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Añadir</b><span>Crea una lista o tráela con un enlace.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/13-sync-playlist.webp" alt="Pantalla Playlist nueva de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Playlist nueva</b><span>Decide si se sincroniza con YouTube.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/10-sincronizacion.webp" alt="Pantalla Cuentas de música de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Cuentas de música</b><span>Vincula YouTube y sube tus listas.</span></figcaption>
+          </figure></li>
+          <li class="shot"><figure>
+            <div class="phone"><img src="assets/screenshots/07-ajustes.webp" alt="Pantalla Ajustes de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
+            <figcaption><b>Ajustes</b><span>Sonido, fondos y cristal a tu gusto.</span></figcaption>
+          </figure></li>
+      </ul>
+    </section>
+
+    <section id="pc">
+      <div class="caja">
+        <div class="cabeza">
+          <div><h2>En tu PC</h2><p>Una aplicación propia para Windows, ligera y con mini reproductor flotante.</p></div>
+          <div class="pestanas" role="tablist" aria-label="Pantallas de la versión de PC">
+          <button role="tab" type="button" id="tab-0" aria-controls="vista-0" aria-selected="true">Inicio</button>
+          <button role="tab" type="button" id="tab-1" aria-controls="vista-1" aria-selected="false" tabindex="-1">Buscar</button>
+          <button role="tab" type="button" id="tab-2" aria-controls="vista-2" aria-selected="false" tabindex="-1">Biblioteca</button>
+          <button role="tab" type="button" id="tab-3" aria-controls="vista-3" aria-selected="false" tabindex="-1">Letras</button>
+          </div>
+        </div>
+        <div class="vistas">
+        <figure class="vista activa" role="tabpanel" id="vista-0" aria-labelledby="tab-0">
+          <img src="assets/screenshots/pc-01-inicio.webp" alt="Inicio de PoP Music en Windows" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>Mezclas hechas con lo que más escuchas y éxitos de tus artistas.</figcaption>
+        </figure>
+        <figure class="vista" role="tabpanel" id="vista-1" aria-labelledby="tab-1">
+          <img src="assets/screenshots/pc-02-buscar.webp" alt="Buscar de PoP Music en Windows" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>Canciones, artistas, álbumes y géneros desde una sola barra.</figcaption>
+        </figure>
+        <figure class="vista" role="tabpanel" id="vista-2" aria-labelledby="tab-2">
+          <img src="assets/screenshots/pc-03-biblioteca.webp" alt="Biblioteca de PoP Music en Windows" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>Tus listas, álbumes y artistas, con importación por enlace.</figcaption>
+        </figure>
+        <figure class="vista" role="tabpanel" id="vista-3" aria-labelledby="tab-3">
+          <img src="assets/screenshots/pc-04-lyrics.webp" alt="Letras de PoP Music en Windows" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>A pantalla completa, con varios efectos para elegir.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="funciones">
+      <div class="caja">
+        <h2>Lo que puedes hacer</h2>
+        <ul class="funciones">
+        <li><svg class="ic grande" aria-hidden="true"><use href="assets/icons.svg#sin"/></svg><h3>Sin anuncios</h3><p>Ni antes, ni durante, ni entre canciones. Tampoco vendemos tus datos.</p></li>
+        <li><svg class="ic grande" aria-hidden="true"><use href="assets/icons.svg#avion"/></svg><h3>Descargas</h3><p>Guarda canciones en el celular y escúchalas en modo avión.</p></li>
+        <li><svg class="ic grande" aria-hidden="true"><use href="assets/icons.svg#salas"/></svg><h3>Salas</h3><p>Comparte un código y todos controlan la misma cola en vivo.</p></li>
+        <li><svg class="ic grande" aria-hidden="true"><use href="assets/icons.svg#onda"/></svg><h3>Reconocer</h3><p>Acerca el celular a lo que suena y te dice qué canción es.</p></li>
+        <li><svg class="ic grande" aria-hidden="true"><use href="assets/icons.svg#subir"/></svg><h3>Tendencias</h3><p>Lo más escuchado del mundo y de tu país, al día.</p></li>
+        <li><svg class="ic grande" aria-hidden="true"><use href="assets/icons.svg#enlace"/></svg><h3>Importar playlists</h3><p>Pega un enlace de YouTube o Spotify y trae la lista completa.</p></li>
+        <li><svg class="ic grande" aria-hidden="true"><use href="assets/icons.svg#equipos"/></svg><h3>Una sola biblioteca</h3><p>Entra con Google y tus me gusta y listas aparecen en el celular y la PC.</p></li>
+        <li><svg class="ic grande" aria-hidden="true"><use href="assets/icons.svg#micro"/></svg><h3>Letras a tiempo</h3><p>Se ajustan a la canción que suena y traen traducción.</p></li>
+        <li><svg class="ic grande" aria-hidden="true"><use href="assets/icons.svg#paleta"/></svg><h3>A tu manera</h3><p>Fondos, cristal líquido, transición entre canciones y ecualizador.</p></li>
+        </ul>
+        <p class="nota">Las salas, el reconocimiento de canciones y las descargas para escuchar sin internet están en la app de Android.</p>
+      </div>
+    </section>
+
+    <section id="descargar">
+      <div class="caja">
+        <h2>Descarga PoP Music</h2>
+        <p class="entrada">Estos botones siempre bajan la última versión. Después, la app te avisa cuando haya otra.</p>
+        <div class="tarjetas">
+        <article class="tarjeta" data-os="android">
+          <header><svg class="ic marca" aria-hidden="true"><use href="assets/icons.svg#android"/></svg><div><h3>Android</h3><p>Android 8 o superior</p></div></header>
+          <a class="btn lleno" href="/api/download" data-baja="android"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#bajar"/></svg><span>Descargar para Android</span></a>
+          <p class="dato" data-version="android">Última versión publicada</p>
+          <ol>
+            <li>Descarga el archivo APK y ábrelo.</li>
+            <li>Si Android lo pide, permite instalar desde tu navegador.</li>
+            <li>Abre PoP Music. Si ya la tenías, conservas tu biblioteca.</li>
+          </ol>
+        </article>
+        <article class="tarjeta" data-os="windows">
+          <header><svg class="ic marca" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg><div><h3>Windows</h3><p>Windows 10 u 11</p></div></header>
+          <a class="btn lleno" href="/api/download?platform=windows" data-baja="windows"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#bajar"/></svg><span>Descargar para Windows</span></a>
+          <p class="dato" data-version="windows">Última versión publicada</p>
+          <ol>
+            <li>Descarga el instalador y ábrelo.</li>
+            <li>Si Windows avisa, pulsa «Más información» y «Ejecutar de todas formas».</li>
+            <li>Abre PoP Music y entra con Google para ver tu biblioteca.</li>
+          </ol>
+        </article>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-main">
-      <div class="footer-brand-block">
-        <a class="wordmark" href="#home"><img class="brand-logo footer-logo" src="assets/popmusic-logo-original.png" alt="PoPMusic"></a>
-        <p>Tu música. Tu espacio. Tu ritmo.</p>
-        <div class="footer-social">
-          <a href="https://github.com/4lexzx/PoPMusic" target="_blank" rel="noopener" aria-label="GitHub">GitHub ↗</a>
-          <a href="mailto:solisumboalexander@hotmail.com" aria-label="Correo">Contacto</a>
-        </div>
-        <p class="creator-credit">Creado por <a href="https://github.com/4lexzx" target="_blank" rel="noopener">@4lexzx</a> · GitHub</p>
-      </div>
-      <div class="footer-column"><h4>EXPLORA</h4><a href="#about">La aplicación</a><a href="#screens">Capturas</a><a href="#features">Características</a><a href="#download">Descargar</a></div>
-      <div class="footer-column"><h4>DESCARGA</h4><a href="/api/download" download="PoPMusic.apk">APK para Android</a><a href="/api/download?platform=windows" class="pc-download" data-platform="windows" download="PoPMusic-PC-Setup.exe">Instalador para PC</a><a href="https://github.com/4lexzx/PoPMusic/releases/latest" target="_blank" rel="noopener">GitHub Releases</a><a href="#download">Requisitos</a></div>
-      <div class="footer-column pop-column"><h4>POP MUSIC</h4><a href="https://github.com/4lexzx/PoPMusic" target="_blank" rel="noopener">Repositorio</a><a href="https://4lexzx.github.io/PoPMusic/privacidad.html" target="_blank" rel="noopener">Privacidad</a><a href="https://4lexzx.github.io/PoPMusic/terminos.html" target="_blank" rel="noopener">Términos</a><a href="mailto:solisumboalexander@hotmail.com">Contacto</a></div>
-      <div class="device-outline"><div class="device-laptop"></div><div class="device-tablet"></div><div class="device-mobile"></div><span>MADE FOR YOUR MUSIC</span></div>
+  <footer class="pie">
+    <div class="caja">
+      <a class="logo" href="#inicio" aria-label="Volver arriba"><img src="assets/logo.webp" alt="" width="480" height="164" loading="lazy"></a>
+      <nav aria-label="Enlaces">
+        <a href="https://github.com/4lexzx/PoPMusic" target="_blank" rel="noopener">Código en GitHub</a>
+        <a href="https://github.com/4lexzx/PoPMusic/releases" target="_blank" rel="noopener">Todas las versiones</a>
+        <a href="https://4lexzx.github.io/PoPMusic/privacidad.html" target="_blank" rel="noopener">Privacidad</a>
+        <a href="https://4lexzx.github.io/PoPMusic/terminos.html" target="_blank" rel="noopener">Términos</a>
+        <a href="mailto:solisumboalexander@hotmail.com">Contacto</a>
+      </nav>
+      <p>© 2026 PoP Music. Creado por <a href="https://github.com/4lexzx" target="_blank" rel="noopener">@4lexzx</a>.</p>
     </div>
-    <div class="footer-bottom"><span>© 2026 PoPMusic · Creado por <a href="https://github.com/4lexzx" target="_blank" rel="noopener">@4lexzx</a> · Todos los derechos reservados.</span><div><a href="https://4lexzx.github.io/PoPMusic/privacidad.html" target="_blank" rel="noopener">Privacidad</a><a href="https://4lexzx.github.io/PoPMusic/terminos.html" target="_blank" rel="noopener">Términos</a><a href="#home">Volver arriba ↑</a></div></div>
   </footer>
 
-  <div class="download-toast" role="status" aria-live="polite"><b>Descargando PoPMusic</b><span>APK de la última versión · GitHub Releases</span></div>
-
-  <script src="script.js?v=5"></script>
+  <div class="aviso" role="status" aria-live="polite"></div>
+  <script src="script.js?v=20" defer></script>
 </body>
 </html>

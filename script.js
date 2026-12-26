@@ -1,280 +1,169 @@
-/* PoPMusic — web de descarga */
+/* PoP Music: web de descarga */
 (() => {
   "use strict";
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // En preview local (sin funciones de Vercel) se usa la APK incluida
-  if (location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname)) {
-    document.querySelectorAll('a[href^="/api/download"]').forEach((a) => {
-      if (a.getAttribute("href").includes("platform=windows")) {
-        a.href = "https://github.com/4lexzx/PoPMusic/releases";
-        a.removeAttribute("download");
-      } else {
-        a.href = "downloads/PoPMusic-v0.1.0.apk";
-        a.setAttribute("download", "PoPMusic-v0.1.0.apk");
-      }
-    });
-  }
+  /* Barra y menú */
+  const barra = $(".barra");
+  const abre = $(".abre-menu");
+  const menu = (si) => {
+    barra.classList.toggle("abierta", si);
+    abre.setAttribute("aria-expanded", String(si));
+    abre.setAttribute("aria-label", si ? "Cerrar menú" : "Abrir menú");
+  };
+  abre.addEventListener("click", () => menu(!barra.classList.contains("abierta")));
+  $$("#menu a").forEach((a) => a.addEventListener("click", () => menu(false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && menu(false));
+  const alBajar = () => barra.classList.toggle("baja", scrollY > 8);
+  addEventListener("scroll", alBajar, { passive: true });
+  alBajar();
 
-  /* ---------- menú móvil ---------- */
-  const menuButton = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector("#navigation");
-
-  menuButton?.addEventListener("click", () => {
-    const open = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(open));
+  /* Letra de demostración: una palabra cada vez */
+  const letras = $(".letras");
+  const lineas = $$(".lineas li");
+  const PASO = 330; // ms por palabra
+  const PAUSA = 520; // ms entre líneas
+  let total = 0;
+  const tiempos = lineas.map((li) => {
+    const palabras = $$("span", li);
+    const inicio = total;
+    total += palabras.length * PASO + PAUSA;
+    return { li, palabras, inicio, fin: total };
   });
+  const avance = $(".avance");
+  const tocar = $(".tocar");
+  let t = 0;
+  let antes = 0;
+  let cuadro = 0;
+  let visible = false;
+  let parada = false;
 
-  navigation?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navigation.classList.remove("open");
-      menuButton?.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  /* ---------- topbar al hacer scroll + barra de progreso ---------- */
-  const topbar = document.querySelector(".topbar");
-  const progress = document.querySelector(".scroll-progress i");
-
-  const onScroll = () => {
-    const y = window.scrollY;
-    topbar?.classList.toggle("scrolled", y > 24);
-    if (progress) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
+  const pinta = () => {
+    avance.style.setProperty("--va", (t / total).toFixed(4));
+    for (const l of tiempos) {
+      const ahora = t >= l.inicio && t < l.fin;
+      l.li.classList.toggle("ahora", ahora);
+      if (ahora) l.palabras.forEach((p, i) => p.classList.toggle("on", t >= l.inicio + i * PASO));
     }
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- aparición al hacer scroll ---------- */
-  const revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const delay = Number(entry.target.dataset.delay || 0);
-          setTimeout(() => entry.target.classList.add("is-visible"), delay);
-          io.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
-    );
-    revealItems.forEach((el) => io.observe(el));
-  } else {
-    revealItems.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  /* ---------- parallax del hero ---------- */
-  const heroArt = document.querySelector(".hero-art");
-  const parallaxItems = document.querySelectorAll(".parallax");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (heroArt && parallaxItems.length && !reduced) {
-    let raf = 0;
-    heroArt.addEventListener("mousemove", (e) => {
-      const rect = heroArt.getBoundingClientRect();
-      const dx = (e.clientX - rect.left) / rect.width - 0.5;
-      const dy = (e.clientY - rect.top) / rect.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        parallaxItems.forEach((el) => {
-          const depth = Number(el.dataset.depth || 12);
-          el.style.setProperty("--px", `${(dx * depth).toFixed(2)}px`);
-          el.style.setProperty("--py", `${(dy * depth * 0.6).toFixed(2)}px`);
-          el.style.translate = `var(--px) var(--py)`;
-        });
-      });
-    });
-    heroArt.addEventListener("mouseleave", () => {
-      parallaxItems.forEach((el) => (el.style.translate = "0 0"));
-    });
-  }
-
-  /* ---------- galería de capturas ---------- */
-  const gallery = document.querySelector(".gallery");
-  const viewport = gallery?.querySelector(".gallery-viewport");
-  const track = gallery?.querySelector(".gallery-track");
-  const prevBtn = gallery?.querySelector(".gallery-prev");
-  const nextBtn = gallery?.querySelector(".gallery-next");
-  const dotsWrap = document.querySelector(".gallery-dots");
-
-  if (viewport && track) {
-    const shots = Array.from(track.children);
-
-    // puntos indicadores
-    shots.forEach((_, i) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.setAttribute("aria-label", `Ir a la captura ${i + 1}`);
-      dot.addEventListener("click", () => scrollToShot(i));
-      dotsWrap?.appendChild(dot);
-    });
-    const dots = Array.from(dotsWrap?.children || []);
-
-    const step = () => {
-      const first = shots[0];
-      if (!first) return 260;
-      const gap = parseFloat(getComputedStyle(track).gap) || 26;
-      return first.getBoundingClientRect().width + gap;
-    };
-
-    const currentIndex = () => {
-      const center = viewport.scrollLeft + viewport.clientWidth / 2;
-      let best = 0;
-      let bestDist = Infinity;
-      shots.forEach((shot, i) => {
-        const c = shot.offsetLeft + shot.offsetWidth / 2;
-        const dist = Math.abs(c - center);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = i;
-        }
-      });
-      return best;
-    };
-
-    const sync = () => {
-      const i = currentIndex();
-      dots.forEach((d, idx) => d.classList.toggle("active", idx === i));
-      if (prevBtn) prevBtn.disabled = viewport.scrollLeft <= 4;
-      if (nextBtn)
-        nextBtn.disabled =
-          viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 4;
-    };
-
-    const scrollToShot = (i) => {
-      const shot = shots[i];
-      if (!shot) return;
-      viewport.scrollTo({
-        left: shot.offsetLeft - (viewport.clientWidth - shot.offsetWidth) / 2,
-        behavior: "smooth",
-      });
-    };
-
-    prevBtn?.addEventListener("click", () => scrollToShot(currentIndex() - 1));
-    nextBtn?.addEventListener("click", () => scrollToShot(currentIndex() + 1));
-    viewport.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-
-    // arrastrar con el ratón
-    let isDown = false;
-    let startX = 0;
-    let startScroll = 0;
-    let moved = 0;
-
-    viewport.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "touch") return;
-      isDown = true;
-      moved = 0;
-      startX = e.clientX;
-      startScroll = viewport.scrollLeft;
-      viewport.classList.add("dragging");
-      viewport.setPointerCapture(e.pointerId);
-    });
-    viewport.addEventListener("pointermove", (e) => {
-      if (!isDown) return;
-      const delta = e.clientX - startX;
-      moved = Math.max(moved, Math.abs(delta));
-      viewport.scrollLeft = startScroll - delta;
-    });
-    const endDrag = () => {
-      isDown = false;
-      viewport.classList.remove("dragging");
-    };
-    viewport.addEventListener("pointerup", endDrag);
-    viewport.addEventListener("pointercancel", endDrag);
-    // evita el clic fantasma tras arrastrar
-    track.addEventListener(
-      "click",
-      (e) => {
-        if (moved > 6) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      },
-      true
-    );
-
-    sync();
-  }
-
-  /* ---------- botón maestro de características ---------- */
-  const featureMaster = document.querySelector(".feature-master");
-  const masterHead = featureMaster?.querySelector(".feature-master-head");
-  masterHead?.addEventListener("click", () => {
-    if (!featureMaster) return;
-    const open = featureMaster.classList.toggle("open");
-    masterHead.setAttribute("aria-expanded", String(open));
-  });
-
-  /* ---------- características desplegables ---------- */
-  document.querySelectorAll(".feature-head").forEach((head) => {
-    head.addEventListener("click", () => {
-      const item = head.closest(".feature-item");
-      if (!item) return;
-      const open = item.classList.toggle("open");
-      head.setAttribute("aria-expanded", String(open));
-    });
-  });
-
-  /* ---------- contadores de cifras ---------- */
-  const counters = document.querySelectorAll(".stat-number");
-  const animateCounter = (el) => {
-    const target = Number(el.dataset.count || 0);
-    const prefix = el.dataset.prefix || "";
-    const suffix = el.dataset.suffix || "";
-    if (target === 0) {
-      el.textContent = `${prefix}0${suffix}`;
-      return;
+  const anda = (ms) => {
+    t += Math.min(ms - antes, 100);
+    antes = ms;
+    if (t >= total) {
+      t = 0;
+      letras.dataset.tono = String((Number(letras.dataset.tono) + 1) % 3);
     }
-    const duration = 1200;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+    pinta();
+    cuadro = requestAnimationFrame(anda);
   };
+  const ajusta = () => {
+    const suena = visible && !parada;
+    letras.classList.toggle("parada", !suena);
+    tocar.setAttribute("aria-label", parada ? "Reproducir la demostración" : "Pausar la demostración");
+    cancelAnimationFrame(cuadro);
+    if (suena) {
+      antes = performance.now();
+      cuadro = requestAnimationFrame(anda);
+    }
+  };
+  tocar.addEventListener("click", () => {
+    parada = !parada;
+    ajusta();
+  });
+  tiempos.forEach((l) =>
+    $("button", l.li).addEventListener("click", () => {
+      t = l.inicio;
+      parada = false;
+      pinta();
+      ajusta();
+    })
+  );
+  parada = quieto;
+  if (quieto) t = tiempos[1].inicio - PAUSA;
+  pinta();
+  ajusta();
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    ajusta();
+  }).observe(letras);
 
-  if ("IntersectionObserver" in window && counters.length) {
-    const cio = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          animateCounter(entry.target);
-          cio.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.6 }
-    );
-    counters.forEach((el) => cio.observe(el));
-  } else {
-    counters.forEach(animateCounter);
-  }
+  /* Galería: flechas y arrastre con el ratón */
+  const galeria = $(".galeria");
+  const flechas = $$("[data-mueve]");
+  const topes = () => {
+    flechas[0].disabled = galeria.scrollLeft < 4;
+    flechas[1].disabled = galeria.scrollLeft > galeria.scrollWidth - galeria.clientWidth - 4;
+  };
+  const ancho = () => galeria.children[1].offsetLeft - galeria.children[0].offsetLeft;
+  flechas.forEach((b) =>
+    b.addEventListener("click", () =>
+      galeria.scrollBy({ left: Number(b.dataset.mueve) * ancho() * Math.max(1, Math.floor(innerWidth / ancho()) - 2), behavior: quieto ? "auto" : "smooth" })
+    )
+  );
+  galeria.addEventListener("scroll", topes, { passive: true });
+  addEventListener("resize", topes);
+  topes();
+  let desde = null;
+  galeria.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button === 0) desde = { x: e.clientX, s: galeria.scrollLeft };
+  });
+  addEventListener("pointermove", (e) => {
+    if (!desde) return;
+    galeria.classList.add("arrastra");
+    galeria.scrollLeft = desde.s - (e.clientX - desde.x);
+  });
+  const suelta = () => {
+    if (!desde) return;
+    desde = null;
+    if (!galeria.classList.contains("arrastra")) return;
+    const i = Math.round(galeria.scrollLeft / ancho());
+    galeria.scrollTo({ left: i * ancho(), behavior: quieto ? "auto" : "smooth" });
+    setTimeout(() => !desde && galeria.classList.remove("arrastra"), 450);
+  };
+  addEventListener("pointerup", suelta);
+  addEventListener("pointercancel", suelta);
 
-  /* ---------- toast de descarga ---------- */
-  const toast = document.querySelector(".download-toast");
-  let toastTimer = 0;
-  document.querySelectorAll('a[download], a.pc-download').forEach((link) => {
-    link.addEventListener("click", () => {
-      if (!toast) return;
-      const isPc =
-        link.dataset.platform === "windows" ||
-        link.getAttribute("href").includes("platform=windows");
-      const title = toast.querySelector("b");
-      const detail = toast.querySelector("span");
-      if (title)
-        title.textContent = isPc ? "Descargando PoPMusic para PC" : "Descargando PoPMusic";
-      if (detail)
-        detail.textContent = isPc
-          ? "Instalador .exe · última versión"
-          : "APK de la última versión · GitHub Releases";
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+  /* Pestañas de la versión de PC */
+  const pestanas = $$("[role=tab]");
+  const elige = (n, foco) => {
+    pestanas.forEach((p, i) => {
+      p.setAttribute("aria-selected", String(i === n));
+      p.tabIndex = i === n ? 0 : -1;
+      const v = $("#" + p.getAttribute("aria-controls"));
+      v.classList.toggle("activa", i === n);
+    });
+    if (foco) pestanas[n].focus();
+  };
+  pestanas.forEach((p, i) => {
+    p.addEventListener("click", () => elige(i));
+    p.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) elige((i + d + pestanas.length) % pestanas.length, true);
     });
   });
+
+  /* Versión y tamaño reales de lo último publicado */
+  fetch("/api/version")
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((d) =>
+      $$("[data-version]").forEach((p) => {
+        const v = d[p.dataset.version];
+        if (v) p.textContent = `Versión ${v.version}, ${(v.size / 1048576).toFixed(1).replace(".", ",")} MB`;
+      })
+    )
+    .catch(() => {});
+
+  /* Aviso al descargar */
+  const aviso = $(".aviso");
+  let reloj = 0;
+  $$('a[href^="/api/download"]').forEach((a) =>
+    a.addEventListener("click", () => {
+      aviso.textContent = a.href.includes("windows") ? "Descargando el instalador para Windows" : "Descargando PoP Music para Android";
+      aviso.classList.add("ver");
+      clearTimeout(reloj);
+      reloj = setTimeout(() => aviso.classList.remove("ver"), 4000);
+    })
+  );
 })();
