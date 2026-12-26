@@ -12,6 +12,7 @@
   --aire: clamp(34px, 3.2vw, 46px);
   --r: 20px;
   --suelta: cubic-bezier(.2, .8, .2, 1);
+  --llega: cubic-bezier(.22, .9, .3, 1);
   color-scheme: dark;
 }
 
@@ -172,8 +173,11 @@ section { padding-block: var(--aire); position: relative; }
 .aviso.ver { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 
 /* Efectos al bajar. La clase .anima la pone script.js: sin él todo se ve igual */
-.anima .ve { opacity: 0; translate: var(--dx, 0) var(--dy, 44px); scale: var(--es, 1); transition: opacity .7s ease-out var(--d, 0ms), translate .9s var(--suelta) var(--d, 0ms), scale .9s var(--suelta) var(--d, 0ms); }
-.anima .ve.ya { opacity: 1; translate: none; scale: none; }
+.anima .ve { opacity: 0; translate: var(--dx, 0) var(--dy, 44px); scale: var(--es, 1); }
+.anima .ve.ya { opacity: 1; translate: none; scale: none; transition: opacity .8s ease-out var(--d, 0ms), translate 1.1s var(--llega) var(--d, 0ms), scale 1.1s var(--llega) var(--d, 0ms); }
+.anima h2 .ve { display: inline-block; }
+.anima .funciones li .ic { scale: .3; rotate: -40deg; }
+.anima .funciones li.ya .ic { scale: none; rotate: none; transition: scale .9s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d, 0ms) + 180ms), rotate .9s var(--llega) calc(var(--d, 0ms) + 180ms); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* Siguen al dedo o a la rueda */
@@ -181,13 +185,13 @@ section { padding-block: var(--aire); position: relative; }
     .equipos .phone { animation: sube-mucho linear both; animation-timeline: scroll(); animation-range: 0 800px; }
     .portada .texto { animation: se-va linear both; animation-timeline: view(); animation-range: exit 25% exit 95%; }
     .vistas { perspective: 1400px; }
-    .vista { transform-origin: 50% 100%; animation: se-levanta linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .vista { transform-origin: 50% 100%; animation: se-levanta linear both; animation-timeline: view(); animation-range: entry 5% cover 46%; }
   }
 }
 @keyframes sube-poco { to { transform: translateY(46px); } }
 @keyframes sube-mucho { to { transform: translateY(-64px); } }
 @keyframes se-va { to { opacity: .15; transform: translateY(40px); } }
-@keyframes se-levanta { from { transform: rotateX(20deg) scale(.88); } }
+@keyframes se-levanta { from { transform: translateY(60px) rotateX(32deg) scale(.76); } }
 
 /* Entrada de la portada: una sola vez, como una letra que se enciende */
 .js .portada h1 span { animation: enciende .7s var(--suelta) both; }

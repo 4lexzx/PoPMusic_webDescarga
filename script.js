@@ -125,35 +125,53 @@
   addEventListener("pointerup", suelta);
   addEventListener("pointercancel", suelta);
 
-  /* Las cosas aparecen al llegar a ellas */
+  /* Las cosas aparecen al llegar a ellas, cada vez que se baja */
   if (!quieto) {
-    const grupo = (sel, paso = 0, estilo = {}) =>
+    const alto = 0.78; // altura de la pantalla en la que empiezan a aparecer
+    const pares = []; // [lo que se vigila, lo que aparece]
+    const grupo = (sel, turno, estilo) =>
       $$(sel).forEach((el, i) => {
         el.classList.add("ve");
-        el.style.setProperty("--d", (i * paso) + "ms");
+        el.style.setProperty("--d", turno(i) + "ms");
         for (const k in estilo) el.style.setProperty(k, estilo[k]);
       });
-    grupo(".letras .texto > *", 90, { "--dx": "-40px", "--dy": "0px" });
-    grupo(".lineas li", 80, { "--dx": "60px", "--dy": "0px" });
-    grupo(".cabeza > *, #funciones h2, #descargar h2, #descargar .entrada", 0);
-    grupo(".shot", 0, { "--dx": "90px", "--dy": "0px", "--es": ".94" });
-    $$(".shot").forEach((el, i) => el.style.setProperty("--d", Math.min(i, 6) * 80 + "ms"));
-    grupo(".funciones li", 0, { "--dy": "56px" });
-    $$(".funciones li").forEach((el, i) => el.style.setProperty("--d", (i % 3) * 90 + "ms"));
-    grupo(".tarjeta", 120, { "--dy": "70px", "--es": ".96" });
-    grupo("#funciones .nota", 0, { "--dy": "20px" });
-    const ojo = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const lista = e.target.matches(".galeria") ? $$(".shot") : [e.target];
-          lista.forEach((el) => el.classList.add("ya"));
-          ojo.unobserve(e.target);
-        }),
-      { rootMargin: "0px 0px -9% 0px" }
-    );
-    $$(".ve:not(.shot)").forEach((el) => ojo.observe(el));
-    ojo.observe(galeria);
+    // Títulos palabra por palabra, como la letra
+    $$("main h2").forEach((h) => {
+      const palabras = h.textContent.trim().split(/\s+/);
+      h.setAttribute("aria-label", palabras.join(" "));
+      h.innerHTML = palabras.map((p, i) => `<span class="ve" aria-hidden="true" style="--d:${i * 90}ms;--dy:.7em">${p}</span>`).join(" ");
+      pares.push([h, $$("span", h)]);
+    });
+    grupo(".letras .texto p, .mando", (i) => 200 + i * 140, { "--dx": "-90px", "--dy": "0px" });
+    grupo(".lineas li", (i) => i * 110, { "--dx": "140px", "--dy": "0px" });
+    grupo(".cabeza p, #descargar .entrada", () => 220, { "--dy": "40px" });
+    grupo(".pestanas", () => 320, { "--dy": "40px", "--es": ".9" });
+    grupo(".shot figure", (i) => Math.min(i, 7) * 110, { "--dx": "200px", "--dy": "0px", "--es": ".86" });
+    grupo(".funciones li", (i) => (innerWidth > 680 ? (i % 3) * 130 : 0), { "--dy": "90px" });
+    grupo(".tarjeta", (i) => i * 160, { "--dy": "120px", "--es": ".92" });
+    grupo(".tarjeta li", (i) => 350 + (i % 3) * 120, { "--dx": "40px", "--dy": "0px" });
+    grupo("#funciones .nota", () => 0, { "--dy": "40px" });
+    pares.push([galeria, $$(".shot figure")]);
+    pares.push([$(".letras .texto"), $$(".letras .texto p, .mando")]);
+    pares.push([$(".lineas"), $$(".lineas li")]);
+    if (innerWidth > 820) pares.push([$(".tarjetas"), $$(".tarjeta, .tarjeta li")]);
+    else $$(".tarjeta").forEach((t) => pares.push([t, [t, ...$$("li", t)]]));
+    const enGrupo = new Set(pares.flatMap((p) => p[1]));
+    $$(".ve").forEach((el) => enGrupo.has(el) || pares.push([el, [el]]));
+
+    const de = new Map(pares);
+    const pon = (el, si) => de.get(el).forEach((x) => x.classList.toggle("ya", si));
+    // Entra al pasar la línea; se guarda otra vez solo cuando ya salió por abajo
+    const entra = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && pon(e.target, true)), {
+      rootMargin: `99999px 0px -${Math.round((1 - alto) * 100)}% 0px`,
+    });
+    const sale = new IntersectionObserver((es) => es.forEach((e) => !e.isIntersecting && pon(e.target, false)), {
+      rootMargin: "99999px 0px 0px 0px",
+    });
+    de.forEach((_, el) => {
+      entra.observe(el);
+      sale.observe(el);
+    });
     document.documentElement.classList.add("anima");
   }
 
