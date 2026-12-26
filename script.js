@@ -125,9 +125,52 @@
   addEventListener("pointerup", suelta);
   addEventListener("pointercancel", suelta);
 
+  /* Las cosas aparecen al llegar a ellas */
+  if (!quieto) {
+    const grupo = (sel, paso = 0, estilo = {}) =>
+      $$(sel).forEach((el, i) => {
+        el.classList.add("ve");
+        el.style.setProperty("--d", (i * paso) + "ms");
+        for (const k in estilo) el.style.setProperty(k, estilo[k]);
+      });
+    grupo(".letras .texto > *", 90, { "--dx": "-40px", "--dy": "0px" });
+    grupo(".lineas li", 80, { "--dx": "60px", "--dy": "0px" });
+    grupo(".cabeza > *, #funciones h2, #descargar h2, #descargar .entrada", 0);
+    grupo(".shot", 0, { "--dx": "90px", "--dy": "0px", "--es": ".94" });
+    $$(".shot").forEach((el, i) => el.style.setProperty("--d", Math.min(i, 6) * 80 + "ms"));
+    grupo(".funciones li", 0, { "--dy": "56px" });
+    $$(".funciones li").forEach((el, i) => el.style.setProperty("--d", (i % 3) * 90 + "ms"));
+    grupo(".tarjeta", 120, { "--dy": "70px", "--es": ".96" });
+    grupo("#funciones .nota", 0, { "--dy": "20px" });
+    const ojo = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const lista = e.target.matches(".galeria") ? $$(".shot") : [e.target];
+          lista.forEach((el) => el.classList.add("ya"));
+          ojo.unobserve(e.target);
+        }),
+      { rootMargin: "0px 0px -9% 0px" }
+    );
+    $$(".ve:not(.shot)").forEach((el) => ojo.observe(el));
+    ojo.observe(galeria);
+    document.documentElement.classList.add("anima");
+  }
+
   /* Pestañas de la versión de PC */
   const pestanas = $$("[role=tab]");
+  let actual = 0;
+  const bola = $(".burbuja");
+  const burbuja = () => {
+    bola.style.setProperty("--x", pestanas[actual].offsetLeft + "px");
+    bola.style.setProperty("--w", pestanas[actual].offsetWidth + "px");
+  };
+  new ResizeObserver(burbuja).observe(bola.parentElement);
+  document.fonts?.ready.then(burbuja);
+  burbuja();
   const elige = (n, foco) => {
+    actual = n;
+    burbuja();
     pestanas.forEach((p, i) => {
       p.setAttribute("aria-selected", String(i === n));
       p.tabIndex = i === n ? 0 : -1;

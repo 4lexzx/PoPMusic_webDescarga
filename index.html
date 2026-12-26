@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
   <script>document.documentElement.className = "js " + (/Windows|Macintosh|X11; Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? "en-pc" : "en-movil");</script>
 </head>
 <body>
@@ -86,9 +86,11 @@
       <div class="caja">
         <div class="cabeza">
           <div><h2>En tu celular</h2><p>Capturas reales de la app en Android.</p></div>
-          <div class="flechas"><button type="button" data-mueve="-1" aria-label="Capturas anteriores"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#izq"/></svg></button><button type="button" data-mueve="1" aria-label="Capturas siguientes"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#der"/></svg></button></div>
         </div>
       </div>
+      <div class="carrusel">
+      <button class="flecha izq" type="button" data-mueve="-1" aria-label="Capturas anteriores"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#izq"/></svg></button>
+      <button class="flecha der" type="button" data-mueve="1" aria-label="Capturas siguientes"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#der"/></svg></button>
       <ul class="galeria" tabindex="0" aria-label="Capturas de la app en Android">
           <li class="shot"><figure>
             <div class="phone"><img src="assets/screenshots/01-inicio.webp" alt="Pantalla Inicio de PoP Music en Android" width="540" height="1170" loading="lazy" decoding="async" draggable="false"></div>
@@ -143,6 +145,7 @@
             <figcaption><b>Ajustes</b><span>Sonido, fondos y cristal a tu gusto.</span></figcaption>
           </figure></li>
       </ul>
+      </div>
     </section>
 
     <section id="pc">
@@ -150,6 +153,7 @@
         <div class="cabeza">
           <div><h2>En tu PC</h2><p>Una aplicación propia para Windows, ligera y con mini reproductor flotante.</p></div>
           <div class="pestanas" role="tablist" aria-label="Pantallas de la versión de PC">
+          <i class="burbuja" aria-hidden="true"></i>
           <button role="tab" type="button" id="tab-0" aria-controls="vista-0" aria-selected="true">Inicio</button>
           <button role="tab" type="button" id="tab-1" aria-controls="vista-1" aria-selected="false" tabindex="-1">Buscar</button>
           <button role="tab" type="button" id="tab-2" aria-controls="vista-2" aria-selected="false" tabindex="-1">Biblioteca</button>
@@ -235,11 +239,11 @@
         <a href="https://4lexzx.github.io/PoPMusic/terminos.html" target="_blank" rel="noopener">Términos</a>
         <a href="mailto:solisumboalexander@hotmail.com">Contacto</a>
       </nav>
-      <p>© 2026 PoP Music. Creado por <a href="https://github.com/4lexzx" target="_blank" rel="noopener">@4lexzx</a>.</p>
+      <p>© 2026 PoP Music. <span>Creado por 4lexzx, de Perú <svg class="bandera" viewBox="0 0 24 16" role="img" aria-label="Bandera de Perú"><path fill="#fff" d="M0 0h24v16H0z"/><path fill="#d91023" d="M0 0h8v16H0zM16 0h8v16h-8z"/></svg></span></p>
     </div>
   </footer>
 
   <div class="aviso" role="status" aria-live="polite"></div>
-  <script src="script.js?v=20" defer></script>
+  <script src="script.js?v=21" defer></script>
 </body>
 </html>
